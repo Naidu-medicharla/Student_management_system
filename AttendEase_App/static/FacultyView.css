@@ -1,0 +1,290 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Montserrat", sans-serif;
+}
+
+body {
+  background-color: #3d52a0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.view-attendance {
+  display: flex;
+  background-color: #7091e6;
+  height: 92%;
+  width: 95%;
+  margin: 30px;
+  border-radius: 40px;
+}
+
+.daywise,
+.overall {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: #adbbda;
+  width: 92vh;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 30px;
+  text-align: center;
+  align-items: center;
+}
+
+.input-container {
+  display: flex;
+  justify-content: center;
+  margin: 15px;
+  gap: 20px;
+}
+
+.section #section_id,
+.subjects #subject {
+  padding: 10px;
+  font-size: 12px;
+  border-radius: 15px;
+  color: #000;
+  cursor: pointer;
+}
+
+.calendar-header {
+  font-size: 25px;
+}
+
+.calendar-header span,
+.days-header span {
+  cursor: pointer;
+}
+
+.calendar-header #current-month-year {
+  margin: 0 15vh 0 15vh;
+  background-color: #3d52a0;
+  color: #fff;
+  padding: 5px 25px 5px 25px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.days-header {
+  display: flex;
+  justify-content: center;
+  font-size: 25px;
+  margin: 10px;
+}
+
+.days-header .days-container {
+  display: flex;
+  gap: 1.5vh;
+  margin: 0 2vh 0 2vh;
+}
+
+.day {
+  border: 1px solid #fff;
+  border-radius: 5px;
+  background-color: #3d52a0;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 8px 15px 0 15px;
+  cursor: pointer;
+}
+
+.daywise button {
+  border: 1px solid #fff;
+  background-color: #3d52a0;
+  color: #fff;
+  padding: 10px;
+  width: 30vh;
+  border-radius: 10px;
+}
+
+.message {
+  margin-top: 10px;
+  font-size: 1.2em;
+  color: #333;
+  text-align: center;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.user-container {
+  display: flex;
+  padding: 10px;
+  margin: 10px;
+  height: 2.5vh;
+  width: 41vh;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f1f1f1;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.user-container:hover {
+  background-color: #e6f7ff;
+}
+
+.username {
+  font-size: 15px;
+  color: #333;
+}
+
+.dots {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  font-size: 1.5em;
+  cursor: pointer;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 30px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+.dropdown .remove-btn {
+  padding: 10px;
+  display: block;
+  color: #f00;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dropdown .remove-btn:hover {
+  background-color: #f8d7da;
+}
+.codes-container {
+  width: 80vh;
+  background-color: #fff;
+  height: 39vh;
+  overflow-y: scroll;
+  border-radius: 15px;
+  display: flex;
+  flex-wrap: wrap; /* Allows wrapping to the next line if space is insufficient */
+  gap: 0; /* Space between code sections */
+}
+
+.code-section {
+  display: flex;
+  background-color: #8697c4;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 10px;
+  min-height: 20vh;
+  width: 70vh;
+  overflow-y: scroll;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #083868;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1f5285;
+}
+
+.usernames-container {
+  display: flex;
+  flex-wrap: wrap; /* Stack usernames vertically */
+  gap: 10px; /* Space between usernames */
+}
+
+.user-container {
+  display: flex; /* Flexbox for username and dots */
+  justify-content: space-between; /* Space between username and dots */
+}
+
+.selection {
+  display: flex;
+  margin: 20px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#branch,
+#year,
+#section {
+  padding: 10px;
+  width: 20rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.user-btns {
+  background-color: #8697c4;
+  border-radius: 20px;
+  overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
+  width: 75vh;
+  height: 35vh;
+  margin: 5px;
+}
+
+#user-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 20px;
+}
+
+#user-buttons button {
+  background-color: #3d52a0;
+  color: #fff;
+  padding: 10px;
+  border-radius: 15px;
+  border: none;
+  font-size: 15px;
+}
+
+#user-buttons button:hover {
+  background-color: #7091e6;
+}
+
+
+
+
+.add-user-btn {
+  font-size: 10px;
+  gap: 10px;
+  height: 65px;
+  margin-left: 5px;
+  padding: 2px 2px; /* Adjust padding for smaller button */
+  border: none; /* Remove default border */
+  background-color: #3d52a0; /* Change background color */
+  color: white; /* Change text color */
+  border-radius: 4px; /* Optional: Rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+}
+
+.add-user-btn:hover {
+  background-color: #7091e6; /* Darker shade on hover */
+}

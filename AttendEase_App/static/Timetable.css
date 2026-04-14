@@ -1,0 +1,134 @@
+/* General styles */
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #e0eafc, #cfdef3); /* Soft gradient background */
+    margin: 0;
+    padding: 20px;
+    max-width: 800px; /* Set a maximum width for the body */
+    margin-left: auto; /* Centering the body */
+    margin-right: auto; /* Centering the body */
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50; /* Dark blue color for headings */
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Soft shadow for depth */
+}
+
+/* Week Calendar styles */
+.week-calendar {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    flex-wrap: wrap; /* Allows wrapping for smaller screens */
+}
+
+.day {
+    cursor: pointer;
+    padding: 15px; /* Reduced padding */
+    border-radius: 10px;
+    text-align: center;
+    background: linear-gradient(145deg, #ffffff, #e6e6e6); /* Subtle gradient for buttons */
+    transition: background-color 0.3s, transform 0.3s; /* Smooth transitions */
+    flex: 1 1 70px; /* Flexible width for days */
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1); /* Strong shadow for elevation */
+    position: relative; /* For pseudo-elements */
+    overflow: hidden; /* Hide overflow for pseudo-elements */
+}
+
+.day:hover {
+    background: linear-gradient(145deg, #007bff, #0056b3); /* Change gradient on hover */
+    color: white; /* White text on hover */
+    transform: translateY(-5px); /* Lift effect on hover */
+}
+
+/* Animated effect for day buttons */
+.day::before {
+    content: '';
+    position: absolute;
+    width: 300%; /* Expand width for animation */
+    height: 300%; /* Expand height for animation */
+    background: rgba(255, 255, 255, 0.1); /* Light overlay */
+    border-radius: 50%;
+    transition: all 0.4s ease; /* Smooth transition */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0); /* Start small */
+}
+
+.day:hover::before {
+    transform: translate(-50%, -50%) scale(1); /* Grow on hover */
+}
+
+/* Subjects table styles */
+.subjects {
+    margin-top: 20px;
+    display: none; /* Initially hidden */
+    padding: 20px;
+    background-color: #ffffff; /* White background for subjects */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Soft shadow */
+    animation: fadeIn 0.5s ease; /* Fade-in animation */
+}
+
+.subjects h2 {
+    color: #007bff; /* Blue color for day headings */
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.subjects table {
+    width: 100%; /* Full width of the container */
+    border-collapse: collapse;
+}
+
+.subjects th, .subjects td {
+    border: 1px solid #007bff; /* Blue border */
+    padding: 8px; /* Adjusted padding */
+    text-align: center;
+    font-size: 14px; /* Smaller font size for better fit */
+}
+
+.subjects th {
+    background-color: #007bff; /* Blue header background */
+    color: white; /* White text for headers */
+}
+
+.subjects td {
+    background-color: #f9f9f9; /* Light grey for table cells */
+    transition: background-color 0.3s; /* Smooth transition on hover */
+}
+
+.subjects td:hover {
+    background-color: #e2e6ea; /* Highlight on hover */
+}
+
+/* Animation for fade-in effect */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px); /* Slightly raise */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Reset position */
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .week-calendar {
+        flex-direction: column; /* Stack days vertically on smaller screens */
+        align-items: center;
+    }
+
+    .day {
+        margin: 5px 0; /* Space between days */
+        width: 90%; /* Full width on small screens */
+    }
+
+    .subjects {
+        padding: 15px; /* Adjust padding for subjects on small screens */
+    }
+}

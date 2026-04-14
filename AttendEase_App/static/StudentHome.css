@@ -1,0 +1,254 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+body {
+  background-color: #3d52a2;
+  font-family: "Montserrat", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  display: flex;
+  left: 0;
+}
+
+.nav-div {
+  right: 0;
+  display: flex;
+  justify-content: end;
+  padding: 0 10px 0 0;
+}
+
+.nav-div div {
+  padding-top: 15px;
+}
+
+.nav-div p {
+  color: #fff;
+}
+
+.side-bar {
+  left: 0;
+}
+
+.side-bar img {
+  width: 150px;
+  margin: 0 0 0 35px;
+  border-radius: 10px;
+}
+
+a {
+  text-decoration: none;
+  color: #fff;
+  padding-left: 2px;
+}
+
+li {
+  list-style: none;
+  padding: 7.2px;
+}
+
+i {
+  font-size: 1.2rem;
+  padding-right: 10px;
+}
+
+.main-content {
+  display: flex;
+  right: 0;
+}
+
+.middle-content {
+  position: absolute;
+  background-color: #7091e6;
+  margin: 0;
+  height: 82vh;
+  width: 80%;
+  border-radius: 20px 0 0 20px;
+  right: 0;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  margin: 20px;
+}
+
+.dashboard h3,
+h4,
+p {
+  color: #000;
+}
+
+.attend-total {
+  display: flex;
+}
+
+.total,
+.present,
+.absent {
+  padding: 20px;
+  margin: 5px 5px 20px 25px;
+  background-color: #adbbda;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.total i,
+.present i,
+.absent i {
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.attendance-overall {
+  background-color: #adbbda;
+  text-align: center;
+  width: 34rem;
+  height: 15rem;
+  border-radius: 15px;
+  padding: 10px;
+  margin: 0 20px 0 25px;
+}
+
+.std-info {
+  position: absolute;
+  background-color: #adbbda;
+  right: 0;
+  margin-top: 0.4rem;
+  height: 73vh;
+  width: 60vh;
+  border-radius: 20px 0 0 20px;
+  padding: 20px;
+  overflow-y: scroll;
+}
+
+::-webkit-scrollbar {
+  display: none;
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #083868;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1f5285;
+}
+
+.profile-pic .details {
+  top: 0;
+  margin: 0px 10px 10px 20px;
+  padding: 0;
+}
+
+.details {
+  color: #000;
+  font-size: 15px;
+  padding: 0 10px 10px 10px;
+}
+
+.pic h3 {
+  font-size: 1rem;
+  margin-left: 0.5rem;
+}
+
+.pic img {
+  margin-left: 5rem;
+  border-radius: 18px;
+}
+
+.circular-progress {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 20px auto;
+  margin-left: 65px;
+}
+
+.circle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: conic-gradient(#083868 0%, #fff 0%);
+}
+
+.circle::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background-color: #8697c4;
+  border-radius: 50%;
+}
+
+.percentage {
+  position: relative;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #000;
+  z-index: 1;
+}
+
+.attendance-headings {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: absolute;
+  left: 200px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #000;
+  font-size: 1rem;
+}
+
+.present-heading,
+.absent-heading {
+  display: flex;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.color-box {
+  width: 20px;
+  height: 20px;
+  margin-right: 13px;
+  border-radius: 2px;
+}
+
+.present-box {
+  background-color: #083868;
+}
+
+.absent-box {
+  background-color: #fff;
+}
+
+footer {
+  padding: 5px;
+  align-items: center;
+  color: #fff;
+  background-color: #8697c4;
+  width: 99%;
+  bottom: 0;
+}
+
+.copy-right {
+  display: flex;
+  justify-content: center;
+  padding: 5px;
+}

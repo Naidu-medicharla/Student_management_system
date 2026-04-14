@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faculty Timetable</title>
+    <link rel="stylesheet" href="{% static 'Timetable.css' %}" />
+    <style>
+      .subjects {
+        display: none; /* Hide all subject tables by default */
+      }
+      .subjects.active {
+        display: block; /* Show only the active table */
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Faculty Timetable</h1>
+    <div class="week-calendar">
+      {% for day in days.keys %}
+      <div class="day" onclick="showSubjects('{{ day }}')" id="{{ day }}_btn">
+        {{ day|title }}
+      </div>
+      {% endfor %}
+    </div>
+
+    {% for day, entries in days.items %}
+    <div class="tt_subjects" id="{{ day }}">
+      <h2>{{ day|title }} Timetable</h2>
+      <table>
+        <tr>
+          <th>Time</th>
+          <th>Year</th>
+          <th>Section</th>
+        </tr>
+        {% for entry in entries %}
+        <tr>
+          <td>{{ entry.time }}</td>
+          <td>{{ entry.year }}</td>
+          <td>{{ entry.section }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3">No classes scheduled for this day.</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% endfor %}
+
+    <script>
+      // Function to show subjects for the clicked day
+      function showSubjects(day) {
+        // Hide all subjects
+        const allSubjects = document.querySelectorAll(".subjects");
+        allSubjects.forEach((subject) => subject.classList.remove("active"));
+
+        // Show the selected day
+        const selectedDay = document.getElementById(day);
+        if (selectedDay) {
+          selectedDay.classList.add("active");
+        }
+      }
+
+      // Automatically click on the current day when the page loads
+      window.onload = function () {
+        const currentDay = "{{ current_day }}"; // Get current day from Django context
+        showSubjects(currentDay); // Show subjects for the current day
+      };
+    </script>
+  </body>
+</html>

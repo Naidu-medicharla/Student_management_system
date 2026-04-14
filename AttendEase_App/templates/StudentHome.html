@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="shortcut icon" href="{% static "Favicon.png" %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'Student_Home.css'%}" />
+    <title>Student Home</title>
+  </head>
+  <body>
+    <nav class="nav-bar">
+      <div class="nav-div">
+        <div>
+          <a href=""><i class="fa-regular fa-bell"></i></a>
+        </div>
+        <p>Hello!  <b>{{user.name}}</b></p>
+      </div>
+    </nav>
+    <div class="container">
+      <div class="side-bar">
+        <img src="{% static "Logo1.jpg" %}" alt="Logo" class="image">
+        <ul>
+          <li><a href=""><i class="fa-solid fa-house"></i> Home</a></li>
+          <li>
+            <a href="{% url "attendance" %}"><i class="fa-brands fa-get-pocket"></i> Get Attendance</a>
+          </li>
+          <li>
+            <a href="https://bvcecautonomous.com/"><i class="fa-solid fa-square-poll-vertical"></i> Results</a>
+          </li>
+          <li><a href="{% url 'timetable' %}"><i class="fa-solid fa-table"></i> Time Table</a></li>
+          <li><a href=""><i class="fa-solid fa-list"></i> Syllabus</a></li>
+          <li>
+            <a href=""><i class="fa-solid fa-clipboard"></i> Notice Board</a>
+          </li>
+          <li>
+            <a href=""><i class="fa-solid fa-book-open"></i> Examinations</a>
+          </li>
+          <li>
+            <a href=""><i class="fa-solid fa-receipt"></i> Fee Payments</a>
+          </li>
+          <li><a href="{% url "change_password" username=user.username %}"><i class="fa-solid fa-lock"></i> Change Password</a></li>
+          <li>
+            <a href="#" onclick="document.getElementById('fileInput').click();">
+              <i class="fa-solid fa-user"></i> Profile
+            </a>
+          </li>
+          <li><a href="{% url "logout" %}"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</a></li>
+        </ul>
+        <form id="photoForm" action="{% url 'upload_photo_std' %}" method="POST" enctype="multipart/form-data" style="display:none;">
+          {% csrf_token %}
+          <input type="file" id="fileInput" name="profile_photo" accept="image/*" onchange="document.getElementById('photoForm').submit();">
+        </form>
+      </div>
+      <div class="main-content">
+        <div class="middle-content">
+          <div class="dashboard">
+            <div class="attend-total">
+              <div class="total">
+                <h5><i class="fa-solid fa-person-chalkboard"></i></h5>
+                <h4>Total Classes</h4>
+                <h4><p>{{total_codes_overall}}</p></h4>
+              </div>
+              <div class="present">
+                <h5><i class="fa-solid fa-school-circle-check" style="color: #009e45;"></i></h5>
+                <h4>Present</h4>
+                <h4><p>{{ total_present }}</p></h4>
+              </div>
+              <div class="absent">
+                <h5><i class="fa-solid fa-school-circle-xmark" style="color: red;"></i></h5>
+                <h4>Absent</h4>
+                <h4><p>{{ absent }}</p></h4>
+              </div>
+            </div>
+            <div class="attendance-overall">
+              <h3>Overall Attendance</h3>
+             
+              <div class="circular-progress">
+                <div class="circle"
+                    style="background: conic-gradient(
+                        #083868 {{ overall_present_percentage }}%, #fff {{ overall_present_percentage }}%);">
+                    <span class="percentage">{{ overall_present_percentage }}%</span>
+                </div>
+                <div class="attendance-headings">
+                  <div class="present-heading">
+                      <span class="color-box present-box"></span>
+                      <strong>Present</strong>
+                  </div>
+                  <div class="absent-heading">
+                      <span class="color-box absent-box"></span>
+                      <strong>Absent</strong>
+                  </div>
+                  <div class="show_overall">
+                    <button><a href="{% url "overall_attendance" %}">Show Overall</a></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="std-info">
+          <div class="info">
+            <div class="pic">
+              {% if user.profile_photo %}
+              <img
+                src="{{ user.profile_photo.url }}"
+                alt="Profile Picture"
+                style="width: 175px; height: 175px"
+              />
+              {% else %}
+              <img
+                src="{% static 'Default_Profile_Pic.jpg' %}"
+                alt="Default Profile Picture"
+                style="width: 100px; height: 100px"
+              />
+              {% endif %}
+              <h3>{{ user.name }}</h3>
+            </div>
+            <div class="details">
+              <p><b>Regd. No.:</b> {{user}}</p>
+              <p><b>Email:</b> {{ user.email }}</p>
+              <p><b>College:</b> {{ user.college }}</p>
+              <p><b>Regulation: </b>{{user.regulation}}</p>
+              <p><b>Branch:</b> {{ user.branch }}</p>
+              <p><b>Year:</b> {{ user.year }}th year</p>
+              <p><b>Section:</b> {{ user.section }}</p>
+            </div>
+          </div>  
+        </div>
+        </div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="copy-right">
+        Copyright &copy 2024 AttendEase All Rights Reserved
+      </div>
+    </footer>
+    <script src="{% static 'StudentHome.js' %}"></script>
+  </body>
+</html>

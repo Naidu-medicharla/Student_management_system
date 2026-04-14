@@ -1,0 +1,48 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+.container {
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+}
+h1 {
+    text-align: center;
+}
+.option-box {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-around;
+}
+.option-box button {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+.subjects, .labs {
+    margin-top: 20px;
+    text-align: center;
+    display: none;
+}
+.code-display {
+    margin-top: 20px;
+    font-size: 1.5em;
+    color: green;
+    text-align: center;
+}
+.attendance-btn {
+    display: block;
+    margin: 20px auto;
+    padding: 10px;
+    width: 200px;
+    font-size: 1.2em;
+}
+.code-section {
+    margin: 10px 0;
+}
+.time-input {
+    margin-top: 20px;
+    text-align: center;
+}

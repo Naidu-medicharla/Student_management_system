@@ -1,0 +1,251 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.container {
+  background-color: #083868;
+  border-radius: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+  width: 768px;
+  max-width: 100%;
+  min-height: 480px;
+}
+
+.container p {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.3px;
+  margin: 20px 0;
+  color: #fff;
+}
+
+.container a {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  margin: 15px;
+}
+
+.container button {
+  background-color: #fff;
+  color: #083868;
+  font-size: 12px;
+  padding: 10px 45px;
+  border: 1px solid #083868;
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.container button.hidden {
+  background-color: #083868;
+  border-color: #ffffff;
+  color: #fff;
+}
+
+.container form {
+  background-color: #083868;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 40px;
+  height: 100%;
+}
+
+.container form h1 {
+  color: #fff;
+}
+
+.container input {
+  background-color: #eee;
+  border: none;
+  margin: 8px 0;
+  padding: 10px 15px;
+  font-size: 13px;
+  border-radius: 8px;
+  width: 100%;
+  outline: none;
+}
+
+.form-container {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
+}
+
+.stud-sign-in {
+  left: 0;
+  width: 50%;
+  z-index: 2;
+}
+
+.container.active .stud-sign-in {
+  transform: translateX(100%);
+}
+
+.facu-sign-in {
+  left: 0;
+  width: 50%;
+  opacity: 0;
+  z-index: 1;
+}
+
+.container.active .facu-sign-in {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+  animation: move 0.6s;
+}
+
+@keyframes move {
+  0%,
+  49.99% {
+    opacity: 0;
+    z-index: 1;
+  }
+  50%,
+  100% {
+    opacity: 1;
+    z-index: 5;
+  }
+}
+
+.toggle-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: all 0.6s ease-in-out;
+  border-radius: 100px 0 0 100px;
+  z-index: 1000;
+}
+
+.container.active .toggle-container {
+  transform: translateX(-100%);
+  border-radius: 0 100px 100px 0;
+}
+
+.toggle {
+  background-color: #fff;
+  height: 100%;
+  background: linear-gradient(to right, #fff, #eee);
+  color: #083868;
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: all 0.6s ease-in-out;
+}
+
+.container.active .toggle {
+  transform: translateX(50%);
+}
+
+.toggle-panel {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 30px;
+  text-align: center;
+  top: 0;
+  transform: translateX(0);
+  transition: all 0.6s ease-in-out;
+}
+
+.toggle-panel h1 {
+  color: #083868;
+}
+
+.toggle-panel p {
+  color: #083868;
+}
+
+.toggle-left {
+  transform: translateX(-200%);
+}
+
+.container.active .toggle-left {
+  transform: translateX(0);
+}
+
+.toggle-right {
+  transform: translateX(0);
+  right: 0;
+}
+
+.container.active .toggle-right {
+  transform: translateX(200%);
+}
+
+img {
+  width: 250px;
+  height: auto;
+}
+
+.error p {
+  color: red;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+
+/* Zoom in on load */
+.zoom-in {
+  transform: scale(0.9);
+  animation: zoomIn 0.5s forwards;
+}
+
+/* Zoom out on exit */
+.zoom-out {
+  transform: scale(1);
+  animation: zoomOut 0.5s forwards;
+}
+
+@keyframes zoomIn {
+  from {
+      transform: scale(1.1);
+      opacity: 0;
+  }
+  to {
+      transform: scale(1);
+      opacity: 1;
+  }
+}
+
+@keyframes zoomOut {
+  from {
+      transform: scale(1);
+  }
+  to {
+      transform: scale(0.9);
+      opacity: 0;
+  }
+}

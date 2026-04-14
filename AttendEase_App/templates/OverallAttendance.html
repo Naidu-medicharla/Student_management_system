@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Overall Attendance</title>
+    <link rel="stylesheet" href="{% static 'OverallAttendance.css' %}" />
+  </head>
+  <body>
+    <div class="body-content">
+      <h1>Overall Attendance Report</h1>
+      <div class="floating-box">
+        <!-- Subject attendance in a horizontal layout -->
+        <div class="subject-section">
+          <div class="subjects-container">
+            <!-- New wrapper for subject containers -->
+            {% for subject, data in subject_data.items %}
+            <div class="subject-container">
+              <h2>{{ subject }}</h2>
+              <p>Present - {{ data.present }}  Absent - {{ data.absent }}</p>
+
+              <!-- Vertical progress bar for subject attendance -->
+              <div class="vertical-bar-container">
+                <div
+                  class="vertical-bar"
+                  style="height: {{ data.present_percentage }}%; background-color:
+                                    {% if data.present_percentage < 50 %} red
+                                    {% elif data.present_percentage < 75 %} orange
+                                    {% else %} green {% endif %};"
+                >
+                  <span class="percentage-text"
+                    >{{ data.present_percentage }}%</span
+                  >
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Overall percentage as circular bar -->
+        <div class="overall-section">
+          <h2>Overall Attendance</h2>
+          <div class="circular-progress">
+            <div
+              class="circle"
+              style="background: conic-gradient(
+                        {% if overall_present_percentage < 50 %} #083868
+                        {% elif overall_present_percentage < 75 %}orange
+                        {% else %}green{% endif %}
+                        {{ overall_present_percentage }}%, #fff {{ overall_present_percentage }}%);"
+            >
+              <span class="percentage">{{ overall_present_percentage }}%</span>
+            </div>
+            <div class="attendance-headings">
+              <div class="present-heading">
+                <span class="color-box present-box"></span>
+                <strong>Present</strong>
+              </div>
+              <div class="absent-heading">
+                <span class="color-box absent-box"></span>
+                <strong>Absent</strong>
+              </div>
+            </div>
+          </div>
+          <p class="code-summary">
+            {{ total_present }} / {{ total_codes_overall }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

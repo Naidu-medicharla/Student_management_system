@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {%load static%}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{% static 'FacultyView.css' %}" />
+    <title>Faculty Attendance View</title>
+  </head>
+  <body>
+    <div class="view-attendance">
+      <div class="daywise">
+        <h2>Day-Wise Attendance</h2>
+        <div class="input-container">
+          <div class="section">
+            <select id="section_id">
+              <option value="" disabled selected>Select Section</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+            </select>
+          </div>
+          <div class="subjects">
+            <select id="subject">
+              <option value="" disabled selected>Select Subject</option>
+              <!-- Options will be populated here -->
+            </select>
+          </div>
+        </div>
+        <input type="hidden" id="user-branch" value="{{ user.branch }}" />
+        <!-- Hidden field for user branch -->
+
+        <!-- Month Navigation Arrows -->
+        <div class="calendar-header">
+          <span class="arrow date-arrow" onclick="prevMonth()">&#10094;</span>
+          <span id="current-month-year"></span>
+          <span class="arrow date-arrow" onclick="nextMonth()">&#10095;</span>
+        </div>
+
+        <!-- Days Navigation Arrows -->
+        <div class="days-header">
+          <span class="arrow day-arrow" onclick="prevDays()">&#10094;</span>
+          <div class="days-container" id="days-container"></div>
+          <span class="arrow day-arrow" onclick="nextDays()">&#10095;</span>
+        </div>
+        <button id="refresh-button" onclick="refreshAttendance()">
+          Refresh Attendance
+        </button>
+        <div class="message" id="attendance-message"></div>
+      </div>
+      <div class="overall">
+        <h2>Overall Attendance</h2>
+        <div class="selection">
+          <div id="branch-container">
+            <select id="branch" onchange="fetchYears()">
+              <option value="">Select Branch</option>
+              <option value="ECE">ECE</option>
+              <option value="CSE">CSE</option>
+              <option value="EEE">EEE</option>
+            </select>
+          </div>
+          <div id="year-container" class="hidden">
+            <select id="year" onchange="fetchSections()">
+              <option value="">Select Year</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+          <div id="section-container" class="hidden">
+            <select id="section" onchange="fetchUsers()">
+              <option value="">Select Section</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+            </select>
+          </div>
+        </div>
+        <div id="user-selection" class="hidden">
+          <h2>Select User:</h2>
+          <div class="user-btns">
+            <div id="user-buttons"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="{% static 'FacultyView.js' %}"></script>
+  </body>
+</html>

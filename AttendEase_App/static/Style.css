@@ -1,0 +1,213 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+body {
+  background-color: #3d52a0;
+  font-family: "Montserrat", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.body-content {
+  position: absolute;
+  background-color: #7091e6;
+  margin: 30px;
+  width: 95%;
+  height: 90%;
+  border-radius: 30px;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.main {
+  display: flex;
+}
+
+.get-attendance,
+.view-attendance {
+  background-color: #adbbda;
+  padding: 10px;
+  margin: 15px 10px 10px 10px;
+  width: 90vh;
+  height: 90%;
+  border-radius: 20px;
+  text-align: center;
+}
+
+h2 {
+  color: #fff;
+}
+
+.subjects {
+  color: #fff;
+}
+
+.subject-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  width: 80vh;
+  height: 54vh;
+  overflow-y: scroll;
+  padding-bottom: 20px;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d52a0;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7091e6;
+}
+
+.subject-label {
+  color: #ffffff;
+}
+
+.subject input {
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #083868;
+  border-radius: 5px;
+  width: 10rem;
+}
+
+.subject button {
+  background-color: #083868;
+  padding: 10px;
+  border: none;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.subject button:hover {
+  background-color: #1f5285;
+}
+
+/* View Attendance */
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  margin: 20px auto;
+  width: 80%;
+  max-width: 500px;
+}
+
+.arrow {
+  cursor: pointer;
+  user-select: none;
+  font-size: 1.5rem;
+  color: #555;
+}
+
+#current-month-year {
+  font-size: 1.2em;
+  color: #fff;
+}
+
+#navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+#prev,
+#next {
+  cursor: pointer;
+  user-select: none;
+  font-size: 1.5rem;
+  color: #083868;
+}
+
+.days-container {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-gap: 5px;
+  padding: 10px;
+  width: 70%;
+  max-width: 300px;
+  border-radius: 5px;
+  /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+}
+
+.day {
+  font-size: 15px;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  text-align: center;
+  background-color: #fafafa;
+  transition: background-color 0.3s, transform 0.2s;
+  cursor: pointer;
+}
+
+.day:hover {
+  background-color: #e0f7fa;
+  transform: scale(1.1);
+}
+
+/* Highlight today's date */
+.today {
+  background-color: #083868;
+  border-color: #083868;
+  color: #fff;
+}
+
+/* Style for the message area */
+.message {
+  overflow-y: scroll;
+  height: 45vh;
+  text-align: center;
+  margin: 10px 0 0 40px;
+  padding: 10px;
+  color: #083868;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 500px;
+}
+
+/* Light Heading for "Subjects for Today" */
+.subjects-heading {
+  font-size: 1rem;
+  color: #fff; /* Light color */
+  font-weight: normal;
+  margin-bottom: 5px;
+}
+
+/* Styling for subjects */
+.subjects-list {
+  list-style-type: none;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #268442;
+}
+
+.subjects-list li {
+  margin-bottom: 10px;
+  padding: 10px;
+  background-color: #fff;
+  border-radius: 8px;
+}
+
+.date-arrow {
+  margin: 0 10px;
+  color: #083868;
+}

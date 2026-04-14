@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="shortcut icon" href="{% static "Favicon.png" %}"
+    type="image/x-icon"> <link rel="stylesheet" href="{% static "Style.css" %}">
+  </head>
+  <body>
+    <div class="body-content">
+      <div class="main">
+        <!-- Get Attendance Section -->
+        <div class="get-attendance">
+          
+
+          <h2>Get Attendance</h2>
+          <div class="subjects">
+            <h3>{{ user.branch }} - {{ user.section }}</h3>
+            <div id="message" style="display: none; margin-top: 10px;"></div>
+
+            <div class="subject-container">
+              
+              {% for subject in subjects %}
+              <div class="subject">
+                <div class="subject-label"><b>{{ subject.name }}</b></div>
+                <input
+                  type="text"
+                  placeholder="Enter {{ subject.name }} Code"
+                  class="code-input"
+                  data-subject="{{ subject.name }}"
+                />
+                <button
+                  class="submit-btn"
+                  onclick="submitCode('{{ subject.name }}')"
+                >
+                  Submit
+                </button>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        {% comment %}
+        <div class="today-attendance">
+          <h2>Today's Attendance</h2>
+          <ul id="today-subjects-list"></ul>
+        </div>
+        {% endcomment %}
+        <div class="view-attendance">
+          <h2>Day-Wise Attendance</h2>
+          <div class="calendar-header">
+            <span class="arrow date-arrow" onclick="prevMonth()">&#10094;</span>
+            <span id="current-month-year"></span>
+            <span class="arrow date-arrow" onclick="nextMonth()">&#10095;</span>
+          </div>
+
+          <div id="navigation">
+            <span id="prev" class="arrow date-arrow" onclick="prevDays()"
+              >&#10094;</span
+            >
+            <div class="days-container" id="days-container"></div>
+            <span id="next" class="arrow date-arrow" onclick="nextDays()"
+              >&#10095;</span
+            >
+          </div>
+
+          <div class="message" id="attendance-message">
+            <h2 class="subjects-heading">Subjects for Selected Day</h2>
+            <ul class="subjects-list" id="subjects-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript Code -->
+    <script>
+      // Existing submitCode function
+      function submitCode(subjectName) {
+        const input = document.querySelector(`input[data-subject="${subjectName}"]`);
+        const enteredCode = input.value;
+        const messageDiv = document.getElementById("message");
+      
+        if (!enteredCode) {
+          displayMessage(`Please enter a code for ${subjectName}`, "error");
+          return;
+        }
+      
+        const data = {
+          branch: "{{ user.branch }}",
+          year: "{{ user.year }}",
+          section: "{{ user.section }}",
+          subject: subjectName,
+          code: enteredCode,
+        };
+      
+        fetch("/submit_code/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{ csrf_token }}",
+          },
+          body: JSON.stringify(data),
+        })
+          .then((response) => response.json())
+          .then((result) => {
+            if (result.status === "success") {
+              displayMessage("Code is valid and submitted successfully!", "success");
+            } else {
+              displayMessage(result.message, "error");
+            }
+          })
+          .catch((error) => {
+            console.error("Error submitting code:", error);
+            displayMessage("An error occurred. Please try again.", "error");
+          });
+      }
+      
+      function displayMessage(message, type) {
+        const messageDiv = document.getElementById("message");
+        messageDiv.style.display = "block";
+        messageDiv.innerText = message;
+      
+        // Set text color based on the type
+        messageDiv.style.color = type === "success" ? "green" : "red";
+        messageDiv.style.fontWeight = "bold";
+        // Set a timeout to hide the message after 10 seconds
+        setTimeout(() => {
+          messageDiv.style.display = "none";
+        }, 10000); // 10000 milliseconds = 10 seconds
+      }
+      
+      
+      let today = new Date();
+      let displayedDate = new Date(today); // Start from today's date
+      const daysContainer = document.getElementById("days-container");
+      const currentMonthYear = document.getElementById("current-month-year");
+      const attendanceMessage = document.getElementById("attendance-message");
+      const subjectsList = document.getElementById("subjects-list");
+
+      let currentDayIndex = 0; // To track the position in the 6-day window
+      const daysToShow = 7; // Number of days to display
+
+      // Async function to fetch attendance for the selected date
+      async function checkAttendance(date) {
+        try {
+            const year = date.getFullYear();
+            const month = (date.getMonth() + 1).toString().padStart(2, "0");
+            const day = date.getDate().toString().padStart(2, "0");
+            const formattedDate = `${year}-${month}-${day}`;
+    
+            const response = await fetch(`/check-attendance/${formattedDate}/`, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            });
+    
+            const data = await response.json();
+            subjectsList.innerHTML = ""; // Clear previous subjects
+    
+            // Display present subjects in green
+            if (data.present_subjects && data.present_subjects.length > 0) {
+                const presentList = document.createElement("ul");
+                presentList.style.listStyleType = "none"; // Remove list dots
+                
+                data.present_subjects.forEach((subject) => {
+                    const subjectItem = document.createElement("li");
+                    subjectItem.innerText = subject;
+                    subjectItem.style.color = "green"; // Set color to green for present subjects
+                    presentList.appendChild(subjectItem);
+                });
+                subjectsList.appendChild(presentList);
+            } else {
+                subjectsList.innerHTML += "<li>No present subjects for this day.</li>";
+            }
+    
+            // Display absent subjects in red
+            if (data.absent_subjects && data.absent_subjects.length > 0) {
+                const absentList = document.createElement("ul");
+                absentList.style.listStyleType = "none"; // Remove list dots
+              
+                data.absent_subjects.forEach((subject) => {
+                    const subjectItem = document.createElement("li");
+                    subjectItem.innerText = subject;
+                    subjectItem.style.color = "red"; // Set color to red for absent subjects
+                    absentList.appendChild(subjectItem);
+                });
+                subjectsList.appendChild(absentList);
+            } 
+        } catch (error) {
+            console.error("Error fetching attendance:", error);
+            subjectsList.innerHTML = "<li>Error retrieving attendance.</li>";
+        }
+    }
+    
+
+      // Render the 6 days starting from currentDayIndex
+      function renderDays() {
+        daysContainer.innerHTML = "";
+
+        // Display the current month and year based on the displayedDate
+        currentMonthYear.innerText = displayedDate.toLocaleString("default", {
+          month: "long",
+          year: "numeric",
+        });
+
+        // Display 6 days starting from currentDayIndex
+        for (let i = 0; i < daysToShow; i++) {
+          const dateToDisplay = new Date(displayedDate); // Start from displayedDate
+          dateToDisplay.setDate(displayedDate.getDate() + currentDayIndex + i); // Shift based on currentDayIndex
+
+          let dayElement = document.createElement("div");
+          dayElement.className = "day";
+          dayElement.innerText = dateToDisplay.getDate();
+
+          // Highlight today's date
+          if (
+            today.getDate() === dateToDisplay.getDate() &&
+            today.getMonth() === dateToDisplay.getMonth() &&
+            today.getFullYear() === dateToDisplay.getFullYear()
+          ) {
+            dayElement.classList.add("today");
+          }
+
+          // On click, check attendance for the selected day
+          dayElement.onclick = () => checkAttendance(dateToDisplay);
+
+          daysContainer.appendChild(dayElement);
+        }
+      }
+
+      // Go to previous set of 6 days
+      function prevDays() {
+        currentDayIndex -= daysToShow;
+        renderDays();
+      }
+
+      // Go to next set of 6 days
+      function nextDays() {
+        currentDayIndex += daysToShow;
+        renderDays();
+      }
+
+      // Go to the previous month
+      function prevMonth() {
+        displayedDate.setMonth(displayedDate.getMonth() - 1);
+        currentDayIndex = 0; // Reset day index when changing months
+        renderDays();
+      }
+
+      // Go to the next month
+      function nextMonth() {
+        displayedDate.setMonth(displayedDate.getMonth() + 1);
+        currentDayIndex = 0; // Reset day index when changing months
+        renderDays();
+      }
+
+      // Initialize the calendar on page load
+      renderDays();
+
+      function showSubjects(day) {
+        // Hide all subject divs
+        const subjectElements = document.querySelectorAll(".tt_subjects");
+        subjectElements.forEach((element) => {
+          element.style.display = "none";
+        });
+
+        // Show the selected day's subjects
+        const selectedDayElement = document.getElementById(day);
+        if (selectedDayElement) {
+          selectedDayElement.style.display = "block";
+        }
+      }
+
+      // Optionally, show today's subjects on page load.
+    </script>
+  </body>
+</html>

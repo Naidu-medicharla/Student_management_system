@@ -1,0 +1,67 @@
+/* Remove the light blue background and set the image as full background */
+body {
+    margin: 0;
+    padding: 0;
+    background: none; /* Remove the radial gradient */
+    overflow: hidden; /* Remove scrollbars if present */
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+}
+
+.background img.background-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the background image covers the entire viewport */
+    position: absolute;
+}
+
+/* Center the grid content */
+.grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container styling */
+.container {
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.8); /* Transparent white background */
+    border-radius: 20px;
+    width: 350px;
+    padding: 30px;
+    margin: 15px;
+    box-shadow: 8px 10px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Style for the images */
+.logo {
+    width: 150px;
+    height: auto;
+}
+
+/* Style for the links (buttons) */
+a {
+    display: inline-block;
+    background-color: rgb(8, 56, 104);
+    color: white;
+    padding: 10px 20px;
+    margin: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.3s;
+    width: 70%;
+}
+
+/* Hover effect for buttons */
+a:hover {
+    background-color: rgb(26, 20, 92);
+}

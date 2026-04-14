@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    {% load static %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static "Home.css" %}">
+    <link rel="shortcut icon" href="{% static "Favicon.png" %}" type="image/x-icon">
+    <title>Login</title>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="form-container stud-sign-in">
+            <form action="" method="post">
+                <h1>Sign In</h1>
+                {% csrf_token %}
+                <p>Enter Your Student Credentials</p>
+                <input type="text" name="student_username" placeholder="Username" required>
+                <input type="Password" name="student_password" placeholder="Password" required>
+                <a href="{% url 'forgot_password' %}">Forgot Password?</a>
+                <button type="submit">Sign In</button>
+                {% if student_error %}
+                    <span>{{ student_error }}</span>
+                {% endif %}
+            </form>
+        </div>
+        <div class="form-container facu-sign-in">
+            <form action="" method="post">
+                <h1>Sign In</h1>
+                {% csrf_token %}
+                <p>Enter Your Faculty Credentials</p>
+                <input type="text" name="faculty_username" placeholder="Username" required>
+                <input type="Password" name="faculty_password" placeholder="Password" required>
+                <a href="{% url 'forgot_password' %}">Forgot Password?</a>
+                <button type="submit">Sign In</button>
+                {% if faculty_error %}
+                    <span>{{ faculty_error }}</span>
+                {% endif %}
+            </form>
+        </div>
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>Welcome Back!!</h1>
+                    <img src="{% static "Logo.png" %}" alt="logo" style="width : 250px height: 100px">
+                    <p>If you are a Student Click Below!!</p>
+                    <button class="hidden" id="stud-login">Student Login</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>Welcome Back!!</h1>
+                    <img src="{% static "Logo.png" %}" alt="logo">
+                    <p>If you are a Faculty Click Below!!</p>
+                    <button class="hidden" id="facu-login">Faculty Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{% static "Home.js" %}"></script>
+</body>
+</html>

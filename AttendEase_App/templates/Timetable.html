@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {%load static%}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timetable</title>
+    <link rel="stylesheet" href="{% static 'Timetable.css' %}">
+    
+</head>
+<body>
+    <h1>Timetable</h1>
+    <div class="week-calendar">
+        <div class="day" onclick="showSubjects('monday')">Monday</div>
+        <div class="day" onclick="showSubjects('tuesday')">Tuesday</div>
+        <div class="day" onclick="showSubjects('wednesday')">Wednesday</div>
+        <div class="day" onclick="showSubjects('thursday')">Thursday</div>
+        <div class="day" onclick="showSubjects('friday')">Friday</div>
+        <div class="day" onclick="showSubjects('saturday')">Saturday</div>
+        <div class="day" onclick="showSubjects('sunday')">Sunday</div>
+    </div>
+
+    {% for day, subjects in days.items %}
+    <div class="subjects" id="{{ day }}">
+        <h2>{{ day|title }} Timetable</h2>
+        <table>
+            <tr>
+                <th>Time</th>
+                <th>Subject</th>
+            </tr>
+            {% for subject in subjects %}
+            <tr>
+                <td>{{ subject.time }}</td>  <!-- Adjust according to your model -->
+                <td>{{ subject.name }}</td>  <!-- Adjust according to your model -->
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No classes scheduled for this day.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endfor %}
+
+   
+    <script src="{% static 'Timetable.js' %}"></script>
+</body>
+</html>

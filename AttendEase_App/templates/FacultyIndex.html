@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {%load static%}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="shortcut icon" href="{% static "Favicon.png" %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static "Faculty_Home.css" %}">
+    <title>Faculty Home</title>
+  </head>
+  <body>
+    <nav class="nav-bar">
+      <div class="nav-div">
+        <div>
+          <a href=""><i class="fa-regular fa-bell"></i></a>
+        </div>
+        <p>Hello!, <b>{{user.name}}</b></p>
+    </nav>
+    <div class="container">
+      <div class="side_bar">
+        <img src="{% static "Logo1.jpg" %}" alt="Logo" class="image">
+        <ul>
+          <li><a href=""><i class="fa-solid fa-house"></i> Home</a></li>
+          <li>
+            <a href="{% url "faculty_view" %}"><i class="fa-brands fa-get-pocket"></i> View Attendance</a>
+          </li>
+          <li>
+            <a href=""><i class="fa-solid fa-square-poll-vertical"></i> Results</a>
+          </li>
+          <li><a href="{% url "faculty_timetable" %}"><i class="fa-solid fa-table"></i> Time Table</a></li>
+          <li><a href=""><i class="fa-solid fa-list"></i> Syllabus</a></li>
+          <li>
+            <a href="">
+                <i class="fa-solid fa-clipboard"></i> Notice Board
+            </a>
+        </li>
+        
+          <li>
+            <a href=""><i class="fa-solid fa-book-open"></i> Examinations</a>
+          </li>
+          <li>
+            <a href=""><i class="fa-solid fa-receipt"></i> Fee Payments</a>
+          </li>
+          <li><a href=""><i class="fa-solid fa-lock"></i> Change Password</a></li>
+          <li>
+            <a href="#" onclick="document.getElementById('fileInput').click();">
+              <i class="fa-solid fa-user"></i> Profile
+            </a>
+          </li>
+          <li><a href="{% url "logout" %}"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</a></li>
+        </ul>
+        <form id="photoForm" action="{% url 'upload_photo_fac' %}" method="POST" enctype="multipart/form-data" style="display:none;">
+          {% csrf_token %}
+          <input type="file" id="fileInput" name="profile_photo" accept="image/*" onchange="document.getElementById('photoForm').submit();">
+        </form>
+      </div>
+      <div class="main-content">
+        <div class="middle-content">
+          <div class="dashboard">
+            <div class="mark-attendance">
+              <h4>Mark Attendance</h4>
+                <div class="attendance">
+                  <div class="option-box">
+                    <button onclick="showSubjects()">Subject</button>
+                    <button>Lab</button>
+                  </div>
+                  <div id="year-input" style="display: none;">
+                    <select name="" id="year">
+                      <option value="" disabled selected>Select Year</option>
+                      <option value="1">1st Year</option>
+                      <option value="2">2nd Year</option>
+                      <option value="3">3rd Year</option>
+                      <option value="4">4th Year</option>
+                    </select>
+                    <button onclick="getSubjectsByYear()">Show Subjects</button>
+                  </div>
+                  <div class="select">
+                    <div class="subjects" id="subjects"></div>
+                    <div class="labs" id="labs"></div>
+                    <div class="time-input" id="time-input" style="display: none;">
+                      <select class="time" id="time">
+                        <option value="" disabled selected>Select Time</option>
+                        <option value="09:00 AM - 9:50 AM">09:00 AM - 9:50 AM</option>
+                        <option value="09:50 AM - 10:40 AM">09:50 AM - 10:40 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="01:00 PM">01:00 PM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                      </select>
+                      <button onclick="generateCode()">Generate Code</button>
+                    </div>
+                  </div>
+                  <div class="code-display" id="code-display"></div>
+                  
+                </div>
+              </div>
+            </div>
+            <div class="view">
+              <h4>Time Table</h4>
+              <div class="time_table">
+                <a id="timetable-link" href="{% url 'today_timetable' %}"></a>
+                <h5>Today's Schedule: <strong style="color:#000;">{{ today_name }}</strong></h5>
+                <ul>
+                  {% for entry in today_schedule %}
+                    <li><strong>Room No:</strong>{{ entry.location }}</li>
+                    <li><strong>Time:</strong> {{ entry.time }}</li>
+                    <li><strong>Year:</strong> {{ entry.year }}</li>
+                    <li><strong>Section:</strong> {{ entry.section }}</li>
+                    <br>
+                  {% empty %}
+                    <li>No classes scheduled.</li>
+                  {% endfor %}  
+                </ul>            
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fac-details">
+          <div class="pic">
+            {% if user.profile_photo %}
+            <img
+              src="{{ user.profile_photo.url }}"
+              alt="Profile Picture"
+              style="width: 175px; height: 175px"
+            />
+            {% else %}
+            <img
+              src="{% static 'Default_Profile_Pic.jpg' %}"
+              alt="Default Profile Picture"
+              style="width: 100px; height: 100px"
+            />
+            {% endif %}
+          </div>
+          <div class="details">
+            <h3>{{ user.name }}</h3>
+            <p><b>Employee ID: </b>{{user}}</p>
+            <p><b>Email:</b> {{ user.email }}</p>
+            <p><b>College:</b> {{ user.college }}</p>
+            <p><b>Branch:</b> {{ user.branch }}</p>
+            <p><b>Qualification:</b> {{user.qualification}} </p>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="copy-right">
+        Copyright &copy 2024 AttendEase All Rights Reserved
+      </div>
+    </footer>
+
+    <script src="{% static "FacultyHome.js" %}"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  </body>
+</html>
+
+
+
